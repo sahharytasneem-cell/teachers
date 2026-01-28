@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>رسائل رمضانية للمعلمات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  transition: background 1s;
+}
+.container {
+  padding: 30px 20px;
+}
+.card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 400px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+button {
+  background: #e0aaff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.3s;
+}
+button:hover {
+  background: #f3d9ff;
+}
+.footer {
+  margin-top: 40px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+input {
+  padding:10px;
+  border-radius:20px;
+  border:none;
+  width:80%;
+  text-align:center;
+  font-family:Cairo;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>✨ رسالة اليوم للأنسة ✨</h1>
+
+  <div class="card">
+    <h3>👩‍🏫 اسم الأنسة</h3>
+    <input id="teacherName" placeholder="اكتبي اسمك هنا" />
+    <button onclick="saveName()">حفظ الاسم 💾</button>
+  </div>
+
+  <div class="card">
+    <p id="message">اضغطي الزر لتصلك رسالة اليوم 💜</p>
+    <button onclick="showMessage()">افتحي رسالة اليوم ✨</button>
+  </div>
+
+  <div class="card">
+    <h3>🎯 تحدي اليوم</h3>
+    <p id="challenge">اضغطي لمعرفة تحدي اليوم</p>
+    <button onclick="showChallenge()">عرض التحدي 🌸</button>
+  </div>
+
+  <div class="card">
+    <h3>💌 دقيقة نور</h3>
+    <p>﴿ وَقُل رَّبِّ زِدْنِي عِلْمًا ﴾</p>
+    <p>تعليمك للقرآن عبادة لا تنقطع ✨</p>
+  </div>
+
+  <div class="card">
+    <h3>📤 إرسال رسالة واتس آب</h3>
+    <p>اضغطي الزر لإرسال رسالة اليوم مباشرة للمعلمات 💚</p>
+    <button onclick="shareWhatsApp()">إرسال عبر واتس آب</button>
+  </div>
+
+  <div class="footer">💜 مؤسسة تعليم القرآن – رمضان مبارك 💜</div>
+</div>
+
+<script>
+const messages = [
+  "يا {name} 🤍 ربنا اختارك تكوني نور بقلوب الأطفال، فلا تستهيني بأثرك",
+  "{name} ✨ كل حرف قرآن تعلميه هو رفعة إلك بالدرجات",
+  "نحن فخورين فيك يا {name} 💜 تعبك مو ضايع عند الله",
+  "{name} 🌸 الله يرى جهدك حتى لو ما حدا انتبه",
+  "يا {name} 🌙 رسالتك أعظم من مجرد تعليم"
+];
+
+const challenges = [
+  "🌸 خدي دقيقة دعاء لنفسك اليوم يا {name}",
+  "📖 اقرئي آية واحدة بتدبر وأهدي أجرها",
+  "💜 قولي لطالبة اليوم: أنا فخورة فيك",
+  "🤍 سبّحي 20 مرة بنية الراحة",
+  "✨ ابتسمي واحتسبي الأجر"
+];
+
+const backgrounds = [
+  "linear-gradient(135deg, #5a189a, #9d4edd)",
+  "linear-gradient(135deg, #f72585, #7209b7)",
+  "linear-gradient(135deg, #4361ee, #4cc9f0)",
+  "linear-gradient(135deg, #4895ef, #00b4d8)",
+  "linear-gradient(135deg, #ff7b00, #ffbf00)"
+];
+
+function getName() {
+  return localStorage.getItem('teacherName') || 'أنسة';
+}
+
+function showMessage() {
+  const name = getName();
+  const dayIndex = new Date().getDate() % messages.length;
+  const msg = messages[dayIndex].replace('{name}', name);
+  document.getElementById('message').innerText = msg;
+}
+
+function saveName() {
+  const name = document.getElementById('teacherName').value;
+  if(name.trim() !== '') {
+    localStorage.setItem('teacherName', name);
+    showMessage();
+    showChallenge();
+  }
+}
+
+function showChallenge() {
+  const name = getName();
+  const seed = name.split('').reduce((a,b)=>a+b.charCodeAt(0),0);
+  const day = new Date().getDate();
+  const index = (seed + day) % challenges.length;
+  const challenge = challenges[index].replace('{name}', name);
+  document.getElementById('challenge').innerText = challenge;
+}
+
+function shareWhatsApp() {
+  const text = `🌙 رسالة رمضانية للأنسات 🌙
+افتحي رسالة اليوم لقلبك 💜✨`;
+  const url = window.location.href;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url));
+}
+
+// تغيير لون الخلفية يومياً تلقائياً
+function changeBackground() {
+  const dayIndex = new Date().getDate() % backgrounds.length;
+  document.body.style.background = backgrounds[dayIndex];
+}
+
+// تفعيل كل شيء عند تحميل الصفحة
+window.onload = function() {
+  changeBackground();
+  showMessage();
+  showChallenge();
+};
+</script>
+</body>
+</html>
